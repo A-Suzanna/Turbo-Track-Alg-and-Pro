@@ -13,7 +13,7 @@ class Kart:
         self.image.fill(KART_RED)
         pygame.draw.rect(self.image, BLACK, (30, 4, 8, 18))  # windscreen = front
 
-    def update(self, controls, dt):
+    def update(self, controls, dt, on_road):
         # 1. Change speed
         if controls["gas"]:
             self.speed += ACCELERATION * dt
@@ -23,7 +23,8 @@ class Kart:
             self.speed = max(0, self.speed - FRICTION * dt)
         else:
             self.speed = min(0, self.speed + FRICTION * dt)
-        self.speed = max(MAX_REVERSE, min(self.speed, MAX_SPEED))
+            top_speed = MAX_SPEED if on_road else GRASS_MAX_SPEED
+            self.speed = max(MAX_REVERSE, min(self.speed, top_speed))
 
         # 2. Steer (only while moving; flipped when reversing)
         if self.speed != 0:

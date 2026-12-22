@@ -12,3 +12,6 @@ FRICTION = 150       # slows the kart when no pedal is pressed
 MAX_SPEED = 320
 MAX_REVERSE = -100
 TURN_SPEED = 180     # degrees per second
+ROAD = (90, 90, 95)
+WHITE = (240, 240, 240)
+GRASS_MAX_SPEED = 100

@@ -19,7 +19,8 @@ def main():
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Turbo Track")
     clock = pygame.time.Clock()
-    kart = Kart(WIDTH / 2, HEIGHT / 2)
+    track = Track()
+    kart = Kart(450, 565)
 
     running = True
     while running:                       # the game loop
