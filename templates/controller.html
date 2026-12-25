@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Turbo Track Controller</title>
+<style>
+  body { margin: 0; background: #1d2330; color: white; font-family: sans-serif; text-align: center;
+         user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .row { display: flex; gap: 12px; padding: 8px 12px; }
+  button { flex: 1; height: 24vh; font-size: 28px; border: 0; border-radius: 18px;
+           color: white; background: #3b4a6b; touch-action: none; }
+  #gas { background: #2e9e57; }  #brake { background: #c0392b; }
+  #start { height: 12vh; background: #d68910; }
+</style>
+</head>
+<body>
+  <h2 id="status">Connecting...</h2>
+  <div class="row"><button id="start">START</button></div>
+  <div class="row"><button id="left">◀ LEFT</button><button id="right">RIGHT ▶</button></div>
+  <div class="row"><button id="brake">BRAKE</button><button id="gas">GAS</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+  const socket = io();
+  const pressed = { left: false, right: false, gas: false, brake: false, start: false };
+
+  function send() {
+    socket.emit("controls", {
+      gas: pressed.gas,
+      brake: pressed.brake,
+      start: pressed.start,
+      steer: Number(pressed.right) - Number(pressed.left)
+    });
+  }
+
+  for (const name in pressed) {
+    const button = document.getElementById(name);
+    const set = (value) => (event) => { event.preventDefault(); pressed[name] = value; send(); };
+    button.addEventListener("pointerdown", set(true));
+    button.addEventListener("pointerup", set(false));
+    button.addEventListener("pointercancel", set(false));
+  }
+
+  const status = document.getElementById("status");
+  socket.on("connect", () => status.textContent = "Connected");
+  socket.on("disconnect", () => status.textContent = "Disconnected");
+</script>
+</body>
+</html>
